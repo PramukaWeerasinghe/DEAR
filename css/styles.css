@@ -1016,86 +1016,140 @@ footer{
     }
 }
 
-/* ---------------- PROJECTS ---------------- */
+/* ============================================================
+   PROJECTS SECTION
+   Same image-left / text-right style as Featured Research
+   ============================================================ */
 
-.project-batch-title {
+#projects {
     width: 100%;
-    margin-top: 45px;
-    margin-bottom: 20px;
-    font-size: 24px;
-    font-weight: 600;
-}
-
-
-/* 3 cards horizontally on normal desktop screens */
-
-.project-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px;
-    width: 100%;
-    margin-bottom: 45px;
-    align-items: stretch;
-}
-
-
-/* Individual project card */
-
-.project-card {
-    background-color: #f1f1f1;
-    border-radius: 12px;
-    padding: 28px;
-
-    width: 100%;
-    min-height: 190px;
-
     box-sizing: border-box;
+    padding: 20px 50px 60px 50px;
+}
+
+
+/* Main PROJECTS heading */
+
+#projects .projects-title {
+    text-align: center;
+    color: #9b111e;
+    font-size: 38px;
+    font-weight: 700;
+    margin: 10px 0 25px 0;
+}
+
+
+/* Intro text */
+
+#projects .projects-intro {
+    max-width: 1400px;
+    margin: 0 auto 35px auto;
+    text-align: center;
+    line-height: 1.6;
+}
+
+
+/* Container holding all projects */
+
+#projects .projects-list {
+    width: 100%;
+}
+
+
+/* One full-width project block */
+
+#projects .project-row {
+    display: flex;
+    align-items: stretch;
+    gap: 45px;
+
+    width: 100%;
+    box-sizing: border-box;
+
+    background-color: #dddddd;
+    border-radius: 15px;
+
+    padding: 24px;
+    margin: 0 0 28px 0;
+}
+
+
+/* LEFT SIDE */
+
+#projects .project-image-container {
+    flex: 0 0 48%;
+    display: flex;
+    align-items: center;
+}
+
+
+#projects .project-image {
+    display: block;
+    width: 100%;
+
+    aspect-ratio: 16 / 9;
+
+    object-fit: cover;
+
+    border-radius: 14px;
+}
+
+
+/* RIGHT SIDE */
+
+#projects .project-details {
+    flex: 1;
 
     display: flex;
     flex-direction: column;
 
-    transition:
-        transform 0.2s ease,
-        box-shadow 0.2s ease;
+    padding: 5px 5px 5px 0;
+
+    min-width: 0;
 }
 
 
 /* Project title */
 
-.project-card h4 {
-    margin: 0 0 20px 0;
+#projects .project-details h3 {
+    margin: 0 0 25px 0;
+
+    font-size: 24px;
+    font-weight: 600;
     line-height: 1.4;
+
+    color: #111;
 }
 
 
-/* Project description */
+/* Description */
 
-.project-card p {
-    margin-top: 0;
-    margin-bottom: 20px;
-    line-height: 1.6;
+#projects .project-details p {
+    margin: 0 0 20px 0;
+
+    font-size: 18px;
+    line-height: 1.65;
+
+    text-align: justify;
 }
 
 
-/* Keep View Project at bottom */
+/* View Project link */
 
-.project-card a {
+#projects .project-details a {
     display: inline-block;
 
     margin-top: auto;
 
+    font-size: 18px;
+    font-weight: 600;
+
     text-decoration: none;
-    font-weight: bold;
 }
 
 
-/* Hover effect */
-
-.project-card:hover {
-    transform: translateY(-4px);
-
-    box-shadow:
-        0 6px 18px rgba(0, 0, 0, 0.15);
+#projects .project-details a:hover {
+    text-decoration: underline;
 }
 
 
@@ -1103,12 +1157,28 @@ footer{
    TABLET
    ============================================================ */
 
-@media (max-width: 1000px) {
+@media screen and (max-width: 1000px) {
 
-    .project-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    #projects {
+        padding-left: 30px;
+        padding-right: 30px;
     }
 
+    #projects .project-row {
+        gap: 25px;
+    }
+
+    #projects .project-image-container {
+        flex-basis: 45%;
+    }
+
+    #projects .project-details h3 {
+        font-size: 21px;
+    }
+
+    #projects .project-details p {
+        font-size: 16px;
+    }
 }
 
 
@@ -1116,20 +1186,40 @@ footer{
    MOBILE
    ============================================================ */
 
-@media (max-width: 650px) {
+@media screen and (max-width: 700px) {
 
-    .project-grid {
-        grid-template-columns: 1fr;
-        gap: 18px;
+    #projects {
+        padding: 20px 18px 45px 18px;
     }
 
-    .project-card {
-        min-height: auto;
+    #projects .projects-title {
+        font-size: 30px;
     }
 
-    .project-batch-title {
-        margin-top: 35px;
+    #projects .project-row {
+        flex-direction: column;
+        gap: 20px;
+
+        padding: 18px;
     }
 
+    #projects .project-image-container {
+        flex-basis: auto;
+        width: 100%;
+    }
+
+    #projects .project-details {
+        width: 100%;
+        padding: 0;
+    }
+
+    #projects .project-details h3 {
+        font-size: 20px;
+        margin-bottom: 15px;
+    }
+
+    #projects .project-details p {
+        font-size: 16px;
+        text-align: left;
+    }
 }
-
